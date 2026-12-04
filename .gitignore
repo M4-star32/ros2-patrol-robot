@@ -18,3 +18,5 @@ venv/
 Thumbs.db
 .cache/
 compile_commands.json
+frames_*.gv
+frames_*.pdf
