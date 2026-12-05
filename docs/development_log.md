@@ -39,3 +39,46 @@
 - [x] /scan、/imu、/odom 话题正常发布
 - [x] RViz 中 RobotModel、LaserScan、Odometry 均正常显示
 - [x] TF 树完整：odom → base_footprint → base_link → laser_link / imu_link / wheels
+
+## 2. SLAM 建图（slam_toolbox）
+
+### 本周目标
+1. 打通仿真时间：桥接 `/clock`，统一 `use_sim_time`
+2. 配置 slam_toolbox 完成 2D 激光建图
+3. 编写一站式 `mapping.launch.py`（仿真 + SLAM + RViz）
+4. 遥控扫图并保存地图（`.pgm` + `.yaml`）
+
+### 完成内容
+
+#### 1. 仿真时间打通
+- `bridge.yaml` 补 `/clock` 桥接（`gz.msgs.Clock` → `rosgraph_msgs/msg/Clock`）
+- `simulation.launch.py` 加 `SetParameter(use_sim_time=true)`
+
+#### 2. SLAM 配置（patrol_navigation）
+- 新建 `config/slam_toolbox.yaml`（Ceres 求解器、odom/map/base 坐标系、mapping 模式）
+- 新建 `config/mapping.rviz`（Map + RobotModel + LaserScan + Odometry + TF）
+- 新建 `launch/mapping.launch.py`：复用 `simulation.launch.py` + slam_toolbox + lifecycle_manager + rviz2
+- 补 `package.xml` 依赖：slam_toolbox、nav2_map_server、nav2_lifecycle_manager
+- 补 `CMakeLists.txt`：`install(config launch maps)`
+
+#### 3. 关键坑：slam_toolbox 是生命周期节点
+- slam_toolbox 的 `main()` 只负责 spin，不会自动 configure + activate
+- 用 `nav2_lifecycle_manager`（autostart=true）管理其生命周期
+
+#### 4. 环境优化
+- 墙体加厚 0.2 → 0.4m（原薄墙激光易夹缝漏过）
+- 激光采样 360 → 720（提高分辨率，墙命中射线翻倍）
+
+### 遇到的问题与解决
+| # | 现象 | 原因 | 解决 |
+|---|------|------|------|
+| 1 | 无 /clock | bridge.yaml 漏配 clock | 补 clock 桥接 |
+| 2 | 无 /map、echo 无输出 | slam_toolbox 未激活 | lifecycle_manager autostart |
+| 3 | 墙线断续、漂移、假墙 | 扫描匹配在长直墙场景退化 | 加厚墙 + 提高采样
+
+### 验证结果
+- [x] `/clock` 话题正常发布（仿真时间）
+- [x] slam_toolbox 自动 configure + activate
+- [x] `/map` 话题发布地图（width/height > 0）
+- [x] `map → odom` 变换正常发布
+- [x] 地图保存为 `patrol_map.pgm` + `patrol_map.yaml`
