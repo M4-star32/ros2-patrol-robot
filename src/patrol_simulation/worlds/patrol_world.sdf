@@ -51,10 +51,10 @@
       <pose>0 -4 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>8 0.2 1</size></box></geometry>
+          <geometry><box><size>8 0.4 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>8 0.2 1</size></box></geometry>
+          <geometry><box><size>8 0.4 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -68,10 +68,10 @@
       <pose>-2.5 4 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>3 0.2 1</size></box></geometry>
+          <geometry><box><size>3 0.4 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>3 0.2 1</size></box></geometry>
+          <geometry><box><size>3 0.4 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -85,10 +85,10 @@
       <pose>2.5 4 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>3 0.2 1</size></box></geometry>
+          <geometry><box><size>3 0.4 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>3 0.2 1</size></box></geometry>
+          <geometry><box><size>3 0.4 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -102,10 +102,10 @@
       <pose>-4 0 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.2 8 1</size></box></geometry>
+          <geometry><box><size>0.4 8 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 8 1</size></box></geometry>
+          <geometry><box><size>0.4 8 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -119,10 +119,10 @@
       <pose>4 0 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.2 8 1</size></box></geometry>
+          <geometry><box><size>0.4 8 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 8 1</size></box></geometry>
+          <geometry><box><size>0.4 8 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -136,10 +136,10 @@
       <pose>-1 7 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.2 6 1</size></box></geometry>
+          <geometry><box><size>0.4 6 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 6 1</size></box></geometry>
+          <geometry><box><size>0.4 6 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -153,10 +153,10 @@
       <pose>1 7 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>0.2 6 1</size></box></geometry>
+          <geometry><box><size>0.4 6 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>0.2 6 1</size></box></geometry>
+          <geometry><box><size>0.4 6 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
@@ -170,10 +170,10 @@
       <pose>0 10 0.5 0 0 0</pose>
       <link name="link">
         <collision name="collision">
-          <geometry><box><size>2 0.2 1</size></box></geometry>
+          <geometry><box><size>2 0.4 1</size></box></geometry>
         </collision>
         <visual name="visual">
-          <geometry><box><size>2 0.2 1</size></box></geometry>
+          <geometry><box><size>2 0.4 1</size></box></geometry>
           <material>
             <ambient>0.75 0.75 0.75 1</ambient>
             <diffuse>0.75 0.75 0.75 1</diffuse>
