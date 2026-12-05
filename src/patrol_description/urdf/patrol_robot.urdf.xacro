@@ -21,7 +21,7 @@
   <xacro:property name="caster_x" value="0.13"/>  <!-- 万向轮在车头前方 -->
   <xacro:property name="caster_z" value="${caster_radius - base_center_z}"/>
   <!-- 传感器高度（相对 base_link 中心） -->
-  <xacro:property name="laser_z" value="0.10"/>
+  <xacro:property name="laser_z" value="0.16"/>
   <xacro:property name="imu_z" value="0.08"/>
 
   <!-- ============ 3. base_footprint ============ -->
@@ -204,14 +204,20 @@
       <ray>
         <scan>
           <horizontal>
-            <samples>360</samples>
+            <samples>720</samples>
             <resolution>1</resolution>
             <min_angle>-3.14159</min_angle>
             <max_angle>3.14159</max_angle>
           </horizontal>
+        <vertical>
+          <samples>1</samples>
+          <resolution>1</resolution>
+          <min_angle>0.0</min_angle>
+          <max_angle>0.0</max_angle>
+        </vertical>
         </scan>
         <range>
-          <min>0.15</min>
+          <min>0.25</min>
           <max>10.0</max>
           <resolution>0.01</resolution>
         </range>

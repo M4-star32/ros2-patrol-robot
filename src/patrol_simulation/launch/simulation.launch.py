@@ -3,7 +3,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import IncludeLaunchDescription, TimerAction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch_ros.actions import Node
+from launch_ros.actions import Node, SetParameter
 import xacro
 
 
@@ -32,7 +32,7 @@ def generate_launch_description():
     robot_state_publisher = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[{'robot_description': robot_description}],
+        parameters=[{'robot_description': robot_description}, {'use_sim_time': True}],
         output='screen',
     )
 
@@ -59,8 +59,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        SetParameter(name='use_sim_time', value=True),
         gz_sim,
         robot_state_publisher,
-        TimerAction(period=5.0, actions=[spawn_robot]),  # 等 Gazebo 起来 5 秒后再生成机器人
+        TimerAction(period=5.0, actions=[spawn_robot]),  # 等 Gazebo 5 秒后再生成机器人
         bridge,
     ])
